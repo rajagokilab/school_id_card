@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><title>Student ID Cards</title></head>
+<body>
+    <h1>All Student ID Cards</h1>
+    <a href="{% url 'add_student' %}">Add New Student</a>
+    <ul>
+    {% for student in students %}
+        <li>
+            <strong>{{ student.name }}</strong> ({{ student.id_number }}) <br>
+            Class: {{ student.student_class }}, Section: {{ student.section }} <br>
+            <img src="{{ student.photo.url }}" alt="{{ student.name }}" width="150px" />
+        </li>
+    {% empty %}
+        <li>No students found.</li>
+    {% endfor %}
+    </ul>
+</body>
+</html>
